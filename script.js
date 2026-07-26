@@ -56,34 +56,6 @@
     hamburgerIcon.style.color = '';
   }
 
-  // ── Counter animation ──
-  function animateCounters() {
-    document.querySelectorAll('.stat-value[data-target]').forEach(el => {
-      const target = parseFloat(el.dataset.target);
-      const suffix = el.dataset.suffix || '';
-      let current = 0;
-      const step = target / 80;
-      const interval = setInterval(() => {
-        current += step;
-        if (current >= target) {
-          current = target;
-          clearInterval(interval);
-        }
-        el.textContent = Math.floor(current) + suffix;
-      }, 20);
-    });
-  }
-
-  // Trigger counters when statistics section enters viewport
-  const statsSection = document.getElementById('statistics');
-  const observer = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      animateCounters();
-      observer.disconnect();
-    }
-  }, { threshold: 0.3 });
-  observer.observe(statsSection);
-
   // ── Contact form ──
   function handleSubmit() {
     const name = document.getElementById('name').value.trim();
